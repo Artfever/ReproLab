@@ -4,7 +4,48 @@ Spec: `.kiro/specs/03-local-product`, task 13.2, Requirements 22.1 and 22.2.
 
 ## Status of the video
 
-**No video exists yet.** None has been recorded for this repository, and none has been uploaded to YouTube or anywhere else. This script and `shot-list.md` are the plan for a person to record. When a recording exists, the YouTube link is added by hand to the Devpost checklist. Until then that link stays `MISSING`.
+**A video was produced on 2026-12-02 and is not uploaded yet.** When it is on YouTube, the link is added by hand to the README and the Devpost checklist. Until then that link stays `MISSING`.
+
+How it was made, and how it differs from the plan below:
+
+- **Footage is real.** Playwright drove the running `apps/local` in Chrome (1440x810 viewport, device scale 4/3, so 1920x1080 frames) on this machine with Docker and the built images. Each clip is a screen capture; a cursor overlay was added so clicks are visible. No page text, state or number was edited.
+- **Composed in HyperFrames.** Push-ins, outline rings and short captions are drawn over the footage. The opening two scenes and the "same bytes" and Kiro scenes are drawn graphics. Every value in them comes from the repository: engine names and versions from the Home page, build requirements from `infra/*/Dockerfile`, the SHA-256 from `docs/evidence/local-product/m2-coin-run.json`.
+- **Narration is synthesized** (Gemini TTS), not a person's voice. Music was generated with Lyria. Sound effects are CC0, CC BY or Pixabay-licensed; CC BY credits go in the video description.
+- **Length 2:33**, not 2:55. The order differs from the segment table: problem, purpose, Home, mistake caught, Coin run, files and manifest, the matching hash, syntax-error run, nine engines (PyMC 2 fixture run), assistant, Kiro, Seeds and limits, end card.
+- **New claim shown, checked first:** the chain 1 CODA file from a new Coin run on 2026-12-02 has SHA-256 `61cf508305c691626bdda15f5a48502691c2491d8a1871b10464957886749220`, the same as the run recorded on 2026-11-14. Checked by downloading the file from two new runs and hashing it with `sha256sum`. Same image, same model, same seed; this is not a claim about other machines.
+- **Assistant.** It was enabled (Gemini). The video shows a cited answer and a declined validity question. A wrong answer seen in the same session is not shown; see `docs/evidence/local-product/assistant-demo-check-2026-12-02.md`.
+
+The narration used:
+
+> Years of published research were computed with tools that are now hard to even install on a modern computer. And when the tool stops running, nobody can check the analysis.
+>
+> ReproLab brings those tools back to life. It runs each original engine, unchanged, in a locked-down container built for today's machines. It records exactly what ran. And an AI assistant explains the logs.
+>
+> Here it is, running OpenBUGS 3.2.3 on this computer. Nothing is uploaded, and nothing is hosted.
+>
+> Mistakes are caught before any container starts. Set samples to zero, and the page explains the problem in plain English.
+>
+> Now a real run. The coin example: seven successes in ten flips, so the exact answer is known. Each engine step lights up only when its line appears in the log.
+>
+> Everything here comes from the engine. The real log. Every output file, with its size and SHA-256 checksum. A manifest of the settings and the image. And the samples, plotted against the exact answer.
+>
+> On November fourteenth, this run wrote a file with this checksum. Today: same model, same seed. The same bytes.
+>
+> Failures stay failures. This model is missing a bracket. OpenBUGS exits normally anyway, so ReproLab reads the log, and reports the engine's own error line.
+>
+> OpenBUGS is one of nine engines. PyMC 2, Theano, Caffe, Chainer, QIIME 1, TopHat 2, Cufflinks and NiftyNet each get their own image. Here, PyMC 2 passes its fixture check.
+>
+> The AI assistant answers only from cited documentation. And it refuses to say whether a result is valid.
+>
+> We built it in Kiro. Seven specs, six steering files, and no task was ticked until its evidence file existed.
+>
+> It also says what it cannot do. Our Seeds comparison against published values failed, and it is reported as failed.
+>
+> ReproLab. Old analyses. Original engines. Honest records.
+
+"Nothing is uploaded" refers to ReproLab itself; the optional assistant sends questions to the provider you configure (see the README).
+
+The plan below is kept as written.
 
 The recording must be a real screen capture of the running local product (`apps/local`). Use no mock-ups, no staged output and no edited result numbers. Cut only dead time. If a take shows something different from the narration below, change the narration, not the footage.
 
@@ -76,7 +117,7 @@ On screen: Limitations page. Show the "Seeds" paragraph and the engine descripti
 
 ## What NOT to claim
 
-- Do not say or show that a video has been recorded, uploaded or published unless it has. Today none has.
+- Do not say the video is uploaded or published unless it is. On 2026-12-02 a video was produced and none has been uploaded.
 - Do not say Seeds reproduced the published values. The pre-declared comparison FAILED for all five monitored nodes. The chain-1 comparison was decided after seeing results (post hoc) and must not be presented as a pass.
 - Do not call any run a scientific finding, a validated result or proof of convergence. The tool computes no convergence diagnostics.
 - Do not say the assistant is always on, accurate or an analyst. It is off unless configured, and its one real test gave a weak answer.

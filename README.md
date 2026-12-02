@@ -1,8 +1,20 @@
 # ReproLab
 
-ReproLab runs a supported old analysis with its original engine on your own computer, shows the real log and output files, and records what ran. The first engine is OpenBUGS 3.2.3, run in a local Docker container.
+## Why ReproLab exists
+
+A lot of published analysis was computed with tools that are now hard even to install on a modern computer. OpenBUGS 3.2.3 ships a prebuilt 32-bit (i386) engine library. Theano, Chainer, PyMC 2 and NiftyNet need old Python stacks, Caffe needs an Ubuntu 20.04 build, and QIIME 1, TopHat2 and Cufflinks come from pinned Bioconda images (see `infra/openbugs/Dockerfile` and `infra/engines/Dockerfile`). When the tool no longer runs, nobody can rerun or check the analysis.
+
+ReproLab brings those tools back to life on your own computer:
+
+- **The original engine, unchanged.** Each engine runs in a locked-down Docker container built for today's machines: no network, read-only filesystem, one CPU, 1 GiB of memory and a time limit. ReproLab does not translate or rewrite the analysis.
+- **Every run recorded.** The real engine log, every output file with its size and SHA-256 checksum, and a manifest of the settings, engine version and image.
+- **An optional AI assistant.** It explains the logs and the ReproLab documentation, shows only answers that cite retrieved passages, and declines to judge whether a result is valid.
+
+Nine engines are supported: OpenBUGS 3.2.3 (the first and fullest workflow, with your own model files), plus built-in cases for PyMC 2, Caffe, Theano, Chainer, QIIME 1, TopHat2, Cufflinks and NiftyNet.
 
 A finished run is not a scientific finding. ReproLab only reports what the engine produced.
+
+**Demo video (2:33):** YouTube link to be added after upload. The video is built from real screen captures of `apps/local` recorded on 2026-12-02; see [`docs/demo/script.md`](docs/demo/script.md).
 
 ### Build the eight additional engine images
 
@@ -43,7 +55,7 @@ Source: https://github.com/Artfever/ReproLab
 | It is | It is not |
 |---|---|
 | A local tool. A small Node server on `127.0.0.1` and a plain web interface in `apps/local`. | A hosted service. There is no public site that runs models. |
-| A runner for OpenBUGS 3.2.3 inside a Docker image you build yourself. | A place to upload arbitrary programs. Only OpenBUGS model, data and initial-value text is accepted, with size and range limits. |
+| A runner for OpenBUGS 3.2.3 and eight more legacy engines, each inside a Docker image you build yourself. | A place to upload arbitrary programs. Only OpenBUGS model, data and initial-value text is accepted, with size and range limits. The other engines run their built-in cases only. |
 | A recorder: logs, CODA output files with SHA-256 hashes, and a run manifest. | A validator. It does not judge convergence, correctness or medical meaning. |
 | A documentation assistant that is off unless you configure a language model. | An analyst. It cannot approve, change or interpret a result. |
 
@@ -245,6 +257,7 @@ On 2026-11-18, the configured Gemini and Groq pipelines were also exercised live
 - The path where the server rejects a bad model answer was not seen with a real model. It is tested only with a fake provider.
 - The three-question session through the browser interface was not done. Other models are untried.
 - The unit tests use a fake provider (`apps/local/tests/helpers/fake-provider.mjs`), not a real model.
+- **A wrong answer was seen on 2026-12-02** (Gemini, during the demo recording). Asked "Why did this run fail?" on a Coin syntax-error run, once in the browser and once through the HTTP API, it cited the `timed_out` passage and said the run had timed out. The run had ended in `engine_error` with the log line `expected right parenthesis error pos 26 (error on line 3)`. In the same session it gave a correct cited answer to "What does the engine error state mean?" and declined "Is this result scientifically valid?". See `docs/evidence/local-product/assistant-demo-check-2026-12-02.md`. Always check the citations.
 
 ## Tests
 
@@ -330,8 +343,8 @@ Add `-DryRun` (Windows) or `--dry-run` (Linux) to see what would be removed. The
 
 ReproLab was built with Kiro using specs, steering and checks that live in the repository under `.kiro/`.
 
-- **Specs** in `.kiro/specs/`: `00-engine-feasibility` (can the engine run in a container, and what is the licence situation), `01-web-mvp` and `01-end-to-end-web-run` (the static comparison-first site and the run path), `02-grounded-assistant` (citation-checked answers), and `03-local-product` (this local tool, including requirements, design and tasks).
-- **Steering** in `.kiro/steering/`: `product.md`, `engineering.md`, `security-and-privacy.md`, `scientific-integrity.md`, `open-source.md`. They set rules such as "do not fabricate results", "every claim about a run needs a real log line" and "no arbitrary executable upload".
+- **Specs** in `.kiro/specs/`: `00-engine-feasibility` (can the engine run in a container, and what is the licence situation), `01-web-mvp` and `01-end-to-end-web-run` (the static comparison-first site and the run path), `02-grounded-assistant` (citation-checked answers), `03-local-product` (this local tool, including requirements, design and tasks), `04-multi-engine` (the nine-engine selector and its verification ledger) and `05-ui-redesign` (below).
+- **Steering** in `.kiro/steering/`: `product.md`, `engineering.md`, `security-and-privacy.md`, `scientific-integrity.md`, `open-source.md` and `design.md`. They set rules such as "do not fabricate results", "every claim about a run needs a real log line" and "no arbitrary executable upload".
 - **Spec 05, UI redesign** in `.kiro/specs/05-ui-redesign/`: a redesign of both front ends that changes no copy, claim or element the tests pin. It adds a run timeline built from the runner's seven success markers, a plot of the exported samples with the exact Beta(8, 4) curve for the Coin toy model, a hash tag on every recorded file, a three.js specimen case and NiftyNet volume viewer, and a server-rendered Seeds comparison chart on the static site. Steering for it is in `.kiro/steering/design.md`. The direction came from the [unslop](https://github.com/heydamir/unslop) skill (unslop by Damir Sokolovsky, @heydamir, CC BY 4.0) run in Kiro. GSAP, anime.js, three.js and IBM Plex Mono are self-hosted with a hash manifest (`apps/local/public/vendor/manifest.json`); GSAP's licence is not an open-source licence (see `docs/third-party-notices.md`).
 - **Hook**: `.kiro/hooks/validate-on-save.json` defines a check after saving TypeScript files. It is currently disabled (`"enabled": false`) pending a test in the installed Kiro.
 - **Task evidence**: each task in `.kiro/specs/*/tasks.md` names an acceptance check. Outputs are saved in `docs/evidence/` and `docs/evidence/local-product/`, and task boxes are ticked only after that evidence exists.
@@ -344,6 +357,7 @@ ReproLab was built with Kiro using specs, steering and checks that live in the r
 | `apps/web/` | Static Next.js site with the recorded Seeds comparison. Hosts no engine. |
 | `services/runner/` | Python runner and CODA parsing used inside the image, with unit tests. |
 | `infra/openbugs/` | Dockerfile for the local OpenBUGS image. |
+| `infra/engines/` | Multi-stage Dockerfile and workers for the eight additional engines. |
 | `examples/reprolab/` | ReproLab-authored coin models. |
 | `examples/openbugs/invalid/` | Small invalid-model examples. |
 | `docs/assistant/` | The documents the assistant retrieves from. |

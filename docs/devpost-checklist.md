@@ -2,14 +2,14 @@
 
 Spec: `.kiro/specs/03-local-product/requirements.md`, Requirement 22.3 to 22.5. Task 13.3.
 
-Every entry below is DONE (with an evidence path), MISSING, or MANUAL (needs a person). Nothing here has been submitted to Devpost, and no video exists or has been uploaded.
+Every entry below is DONE (with an evidence path), MISSING, or MANUAL (needs a person). Nothing here has been submitted to Devpost, and the demo video has not been uploaded.
 
 ## Required items
 
 | Item | Status | Evidence or note |
 |---|---|---|
 | Public GitHub repository URL (also the test-build link) | DONE, with caveats | https://github.com/Artfever/ReproLab. Fetched without credentials with `web_fetch` on the date of this task; the page returned the project README, so it was reachable and readable without login. `git ls-remote` was not run because the tooling blocked outbound git calls from the session. Re-check by hand before submitting (see "Repository availability"). |
-| Public YouTube demo video URL | MISSING | No video has been recorded or uploaded. The script is `docs/demo/script.md`. Add the URL here and in the Devpost form once it exists. |
+| Public YouTube demo video URL | MISSING | A 2:33 video was produced on 2026-12-02 from real screen captures (`docs/demo/script.md`, section "Status of the video"). It is not uploaded. Add the URL here, in `README.md` and in the Devpost form once it is on YouTube. |
 | Category | DONE | Resurrection (bring an old technology back to life). ReproLab re-runs a supported old analysis with its original engine, OpenBUGS 3.2.3. |
 | Kiro usage write-up | DONE (draft) | Section "Kiro usage write-up" below. Drafted from files in this repository only. |
 | Setup instructions for judges | DONE | Section "Judge setup" below and `README.md`. |
@@ -20,7 +20,7 @@ Every entry below is DONE (with an evidence path), MISSING, or MANUAL (needs a p
 | Real assistant test with a language model | DONE, partly | `docs/evidence/local-product/assistant-real.txt` (Ollama, llama3.2:3b, HTTP API only; the UI was not driven). |
 | Independent browser download of the OpenBUGS tarball | MANUAL | Not done by anyone other than the maintainers' own copy. A clean-clone run of the pushed repository passed using the local tarball copy as a stand-in for this manual step: `docs/evidence/local-product/clean-clone-pass2.txt` (pass 1, `clean-clone.txt`, failed and led to fixes). |
 | Manual keyboard and screen-reader checks | MANUAL | Not done. See `docs/evidence/local-product/ui-keyboard.md`. |
-| Demo recording | MANUAL | A person must record the real product. |
+| Demo recording | MANUAL | Produced on 2026-12-02 with synthesized narration. A person must watch it once (sound included), upload it and credit the CC BY sound effects in the video description. |
 | Confirmation of legal name for `LICENSE` | MANUAL | See `docs/evidence/local-product/license-author.txt`. |
 
 ## Kiro usage write-up
@@ -109,7 +109,8 @@ Could not verify:
 - Manual keyboard and screen-reader checks have not been done (`docs/evidence/local-product/ui-keyboard.md`). Only Chrome was used in automated checks.
 - The assistant answer quality is weak. In the real test, the answer to a failure question said it was unclear why the run failed, even though the log contained the line "variable nn is not defined". The first request on a cold model also timed out at 60 seconds (`docs/evidence/local-product/assistant-real.txt`).
 - The independent browser download of the tarball has not been done, and the clean-clone run used the maintainers' local tarball copy as a stand-in (`docs/evidence/local-product/clean-clone-pass2.txt`).
-- The demo video has not been recorded or uploaded. The YouTube link is MISSING.
+- The demo video was produced on 2026-12-02 and is not uploaded. The YouTube link is MISSING.
+- On 2026-12-02 the Gemini-backed assistant answered "Why did this run fail?" wrongly on a syntax-error run: it cited the `timed_out` passage (`docs/evidence/local-product/assistant-demo-check-2026-12-02.md`).
 - The Devpost text description has not been written.
 - The Docker image is not distributed, so every judge must build it.
 - The repository must remain public and available through judging.
