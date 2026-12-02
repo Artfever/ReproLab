@@ -2,7 +2,7 @@
 
 Companion to `script.md` (spec `03-local-product`, task 13.2, Requirements 22.1 and 22.2).
 
-**Status: a video was produced on 2026-12-02 from real screen captures (how, and what differs from this plan, is in `script.md`); none has been uploaded anywhere.** This list is the original plan for a person to record. The recording must be a real screen capture of the running product. No fake footage, no mock-ups, no edited numbers. Cut only dead time.
+**Status: a video was produced on 2026-12-02 from real screen captures (how, and what differs from this plan, is in `script.md`) and uploaded to YouTube on 2026-12-03.** This list is the original plan for a person to record. The recording must be a real screen capture of the running product. No fake footage, no mock-ups, no edited numbers. Cut only dead time.
 
 ## Pre-recording checklist
 
@@ -55,5 +55,5 @@ Use it when Ollama is not running, the model is not pulled, or the status call s
 ## After recording
 
 - Watch the full capture once for secrets and personal paths.
-- The YouTube link in the Devpost checklist stays `MISSING` until a person watches, uploads and checks the video. Only that person can change it.
+- The YouTube link in the Devpost checklist stays `MISSING` until a person watches, uploads and checks the video. Only that person can change it. (Done on 2026-12-03.)
 - Do not describe the video as uploaded in any document before that.

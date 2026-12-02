@@ -2,32 +2,52 @@
 
 Spec: `.kiro/specs/03-local-product/requirements.md`, Requirement 22.3 to 22.5. Task 13.3.
 
-Every entry below is DONE (with an evidence path), MISSING, or MANUAL (needs a person). Nothing here has been submitted to Devpost, and the demo video has not been uploaded.
+Every entry below is DONE (with an evidence path), MISSING, or MANUAL (needs a person). The project owner submitted ReproLab to Kiroween 2026 on 2026-12-03, in the Resurrection category, with the demo video below. The MANUAL rows that remain were not done before submission and are listed as open, not as done.
 
 ## Required items
 
 | Item | Status | Evidence or note |
 |---|---|---|
 | Public GitHub repository URL (also the test-build link) | DONE, with caveats | https://github.com/Artfever/ReproLab. Fetched without credentials with `web_fetch` on the date of this task; the page returned the project README, so it was reachable and readable without login. `git ls-remote` was not run because the tooling blocked outbound git calls from the session. Re-check by hand before submitting (see "Repository availability"). |
-| Public YouTube demo video URL | MISSING | A 2:33 video was produced on 2026-12-02 from real screen captures (`docs/demo/script.md`, section "Status of the video"). It is not uploaded. Add the URL here, in `README.md` and in the Devpost form once it is on YouTube. |
-| Category | DONE | Resurrection (bring an old technology back to life). ReproLab re-runs a supported old analysis with its original engine, OpenBUGS 3.2.3. |
+| Public YouTube demo video URL | DONE | https://youtu.be/qqIIOOYmX3k (2:33, uploaded 2026-12-03). Reachable without login: YouTube's public oEmbed endpoint returned HTTP 200 for it on 2026-12-03. How it was made: `docs/demo/script.md`, section "Status of the video". |
+| Category | DONE | Resurrection (bring an old technology back to life). ReproLab re-runs a supported old analysis with its original engine: OpenBUGS 3.2.3 and eight more legacy engines, each unchanged in its own container. |
 | Kiro usage write-up | DONE (draft) | Section "Kiro usage write-up" below. Drafted from files in this repository only. |
 | Setup instructions for judges | DONE | Section "Judge setup" below and `README.md`. |
 | Open source licence file, visible on the repository | DONE, with caveats | `LICENSE` (MIT). The copyright holder line uses the git author name, not a confirmed legal name. Whether GitHub shows the licence in the About box was not verified. |
 | `/.kiro` directory at the repository root, not git-ignored | DONE | `.kiro/specs`, `.kiro/steering`, `.kiro/hooks`. Tracked-file audit output: `docs/evidence/local-product/audit-tracked.txt`. Confirm with `git ls-files .kiro` before submitting. |
-| Text description of features and functionality | MISSING | Not written for the Devpost form. Draft it from `README.md`. |
+| Text description of features and functionality | DONE | Section "Text description" below, written from `README.md`. |
 | Hosting or deployment | DONE (none used) | See "No hosting or deployment". |
-| Real assistant test with a language model | DONE, partly | `docs/evidence/local-product/assistant-real.txt` (Ollama, llama3.2:3b, HTTP API only; the UI was not driven). |
+| Real assistant test with a language model | DONE, partly | `docs/evidence/local-product/assistant-real.txt` (Ollama, llama3.2:3b, HTTP API only). Gemini through the browser UI and the HTTP API on 2026-12-02: `docs/evidence/local-product/assistant-demo-check-2026-12-02.md` (one wrong answer, one correct cited answer, one correct refusal). |
 | Independent browser download of the OpenBUGS tarball | MANUAL | Not done by anyone other than the maintainers' own copy. A clean-clone run of the pushed repository passed using the local tarball copy as a stand-in for this manual step: `docs/evidence/local-product/clean-clone-pass2.txt` (pass 1, `clean-clone.txt`, failed and led to fixes). |
 | Manual keyboard and screen-reader checks | MANUAL | Not done. See `docs/evidence/local-product/ui-keyboard.md`. |
-| Demo recording | MANUAL | Produced on 2026-12-02 with synthesized narration. A person must watch it once (sound included), upload it and credit the CC BY sound effects in the video description. |
+| Demo recording | DONE | Produced on 2026-12-02 from real screen captures with synthesized narration; uploaded by the project owner on 2026-12-03. No sound effect used needs attribution (CC0 and Pixabay licence). See `docs/demo/script.md`. |
 | Confirmation of legal name for `LICENSE` | MANUAL | See `docs/evidence/local-product/license-author.txt`. |
+
+## Text description
+
+Text for the Devpost form, written from `README.md`. Every claim has a source in this repository.
+
+**Inspiration.** A lot of published analysis was computed with tools that are now hard even to install. OpenBUGS 3.2.3 ships a prebuilt 32-bit (i386) engine library; Theano, Chainer, PyMC 2 and NiftyNet need old Python stacks; Caffe needs an Ubuntu 20.04 build. When the tool no longer runs, nobody can rerun or check the analysis.
+
+**What it does.** ReproLab brings those tools back to life on your own computer. It runs each original engine, unchanged, in a locked-down Docker container (no network, read-only filesystem, one CPU, 1 GiB of memory, a time limit) and shows the engine's real log and output files. Every run is recorded: each output file with its size and SHA-256 checksum, and a manifest of the settings, engine version and image. Mistakes are explained in plain English before any container starts, and failures stay failures: OpenBUGS exits normally even for an invalid model, so ReproLab decides the state from the engine's own log lines and shows the engine's error line as the reason. Nine engines are supported: OpenBUGS 3.2.3 with your own model files, and built-in cases for PyMC 2, Caffe, Theano, Chainer, QIIME 1, TopHat2, Cufflinks and NiftyNet. An optional AI assistant explains the logs and the ReproLab documentation, shows an answer only when it cites retrieved passages, and declines to judge whether a result is valid.
+
+**How we built it.** In Kiro, spec first: seven spec folders, six steering files and evidence-ticked tasks (see "Kiro usage write-up" below). A dependency-free Node server on 127.0.0.1 and a plain web interface (`apps/local`), a Python runner inside the OpenBUGS image (`services/runner`), and one multi-stage Dockerfile for the other engines (`infra/engines/Dockerfile`).
+
+**Challenges.** OpenBUGS cannot seek on a Windows bind mount, so inputs and results are copied in and out of the container instead of mounted. The engine's exit code says nothing about success, so the runner requires seven log lines in order. A run was once reported as succeeded too early; a test now holds it at running until the summary, files and manifest are final.
+
+**Accomplishments.** The Coin example has an exact answer (Beta(8, 4)), and its chain 1 output file had the same SHA-256 on 2026-11-14 and on 2026-12-02. Our own pre-declared Seeds comparison against published values failed, and the product reports it as failed instead of loosening the test.
+
+**What we learned.** A citation check is not a correctness check: on 2026-12-02 the assistant cited a real passage and still gave the wrong cause for a failed run (`docs/evidence/local-product/assistant-demo-check-2026-12-02.md`).
+
+**What's next.** The open items in "Known limitations and open items" below: an independent browser download of the OpenBUGS tarball, manual keyboard and screen-reader passes, and better assistant answers about failed runs.
+
+**Built with:** Kiro, Node.js, Docker, Python, OpenBUGS 3.2.3, PyMC 2, Caffe, Theano, Chainer, QIIME 1, TopHat2, Cufflinks, NiftyNet, GSAP, anime.js, three.js, IBM Plex Mono, Gemini (optional assistant), Groq Whisper (optional voice input).
 
 ## Kiro usage write-up
 
 Draft text for the Devpost form. Each claim points at a file that exists in the repository.
 
-ReproLab was built in the Kiro IDE with specs, steering, one hook and evidence-ticked tasks. The product is a local tool that runs OpenBUGS models in a Docker container and records the real log, output files and a manifest. It does not judge results.
+ReproLab was built in the Kiro IDE with specs, steering, one hook and evidence-ticked tasks. The product is a local tool that runs OpenBUGS models, and built-in cases for eight more legacy engines, each in its own Docker container, and records the real log, output files and a manifest. It does not judge results.
 
 **Spec-driven development.** Seven spec folders in `.kiro/specs/`, each with `requirements.md`, `design.md` and `tasks.md`:
 
@@ -109,8 +129,6 @@ Could not verify:
 - Manual keyboard and screen-reader checks have not been done (`docs/evidence/local-product/ui-keyboard.md`). Only Chrome was used in automated checks.
 - The assistant answer quality is weak. In the real test, the answer to a failure question said it was unclear why the run failed, even though the log contained the line "variable nn is not defined". The first request on a cold model also timed out at 60 seconds (`docs/evidence/local-product/assistant-real.txt`).
 - The independent browser download of the tarball has not been done, and the clean-clone run used the maintainers' local tarball copy as a stand-in (`docs/evidence/local-product/clean-clone-pass2.txt`).
-- The demo video was produced on 2026-12-02 and is not uploaded. The YouTube link is MISSING.
 - On 2026-12-02 the Gemini-backed assistant answered "Why did this run fail?" wrongly on a syntax-error run: it cited the `timed_out` passage (`docs/evidence/local-product/assistant-demo-check-2026-12-02.md`).
-- The Devpost text description has not been written.
 - The Docker image is not distributed, so every judge must build it.
 - The repository must remain public and available through judging.

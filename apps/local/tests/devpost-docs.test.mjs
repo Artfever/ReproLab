@@ -23,12 +23,13 @@ test('required rows are present', () => {
   assert.match(text, /^## Known limitations and open items/m);
 });
 
-test('the YouTube row is MISSING and no row claims the video is DONE', () => {
-  assert.match(rowFor(/YouTube/i)[1], /^MISSING/);
-  for (const c of rows) {
-    if (/video|recording|youtube/i.test(c[0])) assert.doesNotMatch(c[1], /^DONE/, c[0]);
-  }
-  assert.doesNotMatch(text, /(?<!\bno )video (was|has been) (uploaded|published|recorded)/i);
+// Amended 2026-12-03: the video was uploaded, so the YouTube row is DONE and must carry the real link
+// and the upload date. Before that it had to say MISSING.
+test('the YouTube row is DONE with a YouTube link and the upload date', () => {
+  const row = rowFor(/YouTube/i);
+  assert.match(row[1], /^DONE/);
+  assert.match(row[2], /https:\/\/youtu\.be\/[A-Za-z0-9_-]{11}/);
+  assert.match(row[2], /uploaded \d{4}-\d\d-\d\d/);
 });
 
 test('every backticked repository path exists', () => {

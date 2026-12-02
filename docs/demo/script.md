@@ -4,13 +4,13 @@ Spec: `.kiro/specs/03-local-product`, task 13.2, Requirements 22.1 and 22.2.
 
 ## Status of the video
 
-**A video was produced on 2026-12-02 and is not uploaded yet.** When it is on YouTube, the link is added by hand to the README and the Devpost checklist. Until then that link stays `MISSING`.
+**A video was produced on 2026-12-02 and uploaded to YouTube on 2026-12-03.** The link is in `README.md` and `docs/devpost-checklist.md` (this file names no external URL).
 
 How it was made, and how it differs from the plan below:
 
 - **Footage is real.** Playwright drove the running `apps/local` in Chrome (1440x810 viewport, device scale 4/3, so 1920x1080 frames) on this machine with Docker and the built images. Each clip is a screen capture; a cursor overlay was added so clicks are visible. No page text, state or number was edited.
 - **Composed in HyperFrames.** Push-ins, outline rings and short captions are drawn over the footage. The opening two scenes and the "same bytes" and Kiro scenes are drawn graphics. Every value in them comes from the repository: engine names and versions from the Home page, build requirements from `infra/*/Dockerfile`, the SHA-256 from `docs/evidence/local-product/m2-coin-run.json`.
-- **Narration is synthesized** (Gemini TTS), not a person's voice. Music was generated with Lyria. Sound effects are CC0, CC BY or Pixabay-licensed; CC BY credits go in the video description.
+- **Narration is synthesized** (Gemini TTS), not a person's voice. Music was generated with Lyria. Sound effects are CC0 (from Openverse) or under the Pixabay licence, so none needs attribution. One Openverse file turned out to be a spoken recording of the words "soft pop" and was replaced before upload.
 - **Length 2:33**, not 2:55. The order differs from the segment table: problem, purpose, Home, mistake caught, Coin run, files and manifest, the matching hash, syntax-error run, nine engines (PyMC 2 fixture run), assistant, Kiro, Seeds and limits, end card.
 - **New claim shown, checked first:** the chain 1 CODA file from a new Coin run on 2026-12-02 has SHA-256 `61cf508305c691626bdda15f5a48502691c2491d8a1871b10464957886749220`, the same as the run recorded on 2026-11-14. Checked by downloading the file from two new runs and hashing it with `sha256sum`. Same image, same model, same seed; this is not a claim about other machines.
 - **Assistant.** It was enabled (Gemini). The video shows a cited answer and a declined validity question. A wrong answer seen in the same session is not shown; see `docs/evidence/local-product/assistant-demo-check-2026-12-02.md`.
@@ -117,7 +117,7 @@ On screen: Limitations page. Show the "Seeds" paragraph and the engine descripti
 
 ## What NOT to claim
 
-- Do not say the video is uploaded or published unless it is. On 2026-12-02 a video was produced and none has been uploaded.
+- Do not say a video is uploaded or published unless it is. The one described above was uploaded to YouTube on 2026-12-03.
 - Do not say Seeds reproduced the published values. The pre-declared comparison FAILED for all five monitored nodes. The chain-1 comparison was decided after seeing results (post hoc) and must not be presented as a pass.
 - Do not call any run a scientific finding, a validated result or proof of convergence. The tool computes no convergence diagnostics.
 - Do not say the assistant is always on, accurate or an analyst. It is off unless configured, and its one real test gave a weak answer.

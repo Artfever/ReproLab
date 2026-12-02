@@ -71,22 +71,24 @@ test('narration fits each segment at no more than 2.6 words per second', () => {
   for (const s of segments) assert.ok(s.words / s.dur <= 2.6, `${s.words} words in ${s.dur} s`);
 });
 
-// Amended 2026-12-02: a video now exists (produced from real screen captures, not uploaded), so the docs
-// must say that instead of "no video exists yet". The not-uploaded statement is still required.
-test('the script and shot list say plainly whether a video exists and that nothing is uploaded', () => {
+// Amended 2026-12-02: a video now exists, so the docs must say that instead of "no video exists yet".
+// Amended 2026-12-03: it was uploaded, so the docs must give the upload date instead of "none has been uploaded".
+test('the script and shot list say plainly when the video was produced and uploaded', () => {
   for (const doc of [script, shots]) {
     assert.match(doc, /video was produced on \d{4}-\d\d-\d\d/i);
-    assert.match(doc, /none has been uploaded|none has been uploaded anywhere/i);
+    assert.match(doc, /uploaded to YouTube on \d{4}-\d\d-\d\d/i);
   }
   assert.match(script, /real screen capture/i);
   assert.match(shots, /No fake footage/i);
 });
 
-test('"uploaded" and "published" never appear as a claim: every use sits in a negated sentence', () => {
+// Amended 2026-12-03: a dated statement of the real upload ("uploaded to YouTube on <date>") is allowed.
+test('"uploaded" and "published" never appear as a claim: every use is negated or is the dated upload', () => {
   for (const [name, doc] of [['script.md', script], ['shot-list.md', shots]]) {
     for (const line of doc.split('\n')) {
       // "published research" (amended 2026-12-02) is the narration's subject, not a claim about the video.
-      const stripped = line.replace(/published (reference )?values/gi, '').replace(/published research/gi, '');
+      const stripped = line.replace(/published (reference )?values/gi, '').replace(/published research/gi, '')
+        .replace(/uploaded to YouTube on \d{4}-\d\d-\d\d/gi, '');
       if (!/\b(uploaded|published)\b/i.test(stripped)) continue;
       assert.match(stripped, /\b(no|not|none|never|nothing|unless)\b|\bDo not\b/i, `${name}: ${line}`);
     }

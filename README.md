@@ -14,7 +14,9 @@ Nine engines are supported: OpenBUGS 3.2.3 (the first and fullest workflow, with
 
 A finished run is not a scientific finding. ReproLab only reports what the engine produced.
 
-**Demo video (2:33):** YouTube link to be added after upload. The video is built from real screen captures of `apps/local` recorded on 2026-12-02; see [`docs/demo/script.md`](docs/demo/script.md).
+**Demo video (2:33):** https://youtu.be/qqIIOOYmX3k. Built from real screen captures of `apps/local` recorded on 2026-12-02, with synthesized narration; how it was made is in [`docs/demo/script.md`](docs/demo/script.md).
+
+**Kiroween 2026:** submitted in the Resurrection category. The submission record, Kiro usage write-up and judge setup are in [`docs/devpost-checklist.md`](docs/devpost-checklist.md).
 
 ### Build the eight additional engine images
 
